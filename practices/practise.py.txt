@@ -1,0 +1,97 @@
+# Online Python compiler (interpreter) to run Python online.
+# Write Python 3 code in this online editor and run it.
+print("Try programiz.pro")
+
+def get_longest_zero(n):
+    binary=bin(n)[2:]
+    data = binary.split('1')
+    print(binary)
+    data.sort(key=len,reverse=True)
+    return data[0]
+    
+print(get_longest_zero(104))
+
+
+def rotate_array(A, K):
+    N = len(A)
+    K = K % N  # Only need to rotate K % N times
+    return A[-K:] + A[:-K]  # The last K elements come to the front
+
+# Example usage:
+A = [3, 8, 9, 7, 6]
+K = 3
+rotated_A = rotate_array(A, K)
+print(rotated_A) 
+
+
+def oddoccurances(n):
+    result=0
+    for data in n:
+        result=result^data
+    return result
+print(oddoccurances([1,9,1,7,9,5,7]))
+
+import math
+def frog_jump(x,y,d):
+    return math.ceil((y-x)/d)
+    # jump=0
+    # while y>x:
+    #     x+=d
+    #     # y-=d
+    #     jump+=1
+    # return jump
+
+print(frog_jump(10,85,30))
+
+def miss_num(arr):
+    n=len(arr)+1
+    return ((n*(n+1))//2) - sum(arr)
+    
+print(miss_num([1,2,3,5,6]))
+
+def tape_equi(A):
+    left=0
+    total_sum=sum(A)
+    min_diff=float('inf')
+    print(min_diff)
+    for i in A:
+        left+=i
+        right=total_sum-left
+        diff=abs(left-right)
+        min_diff=min(diff,min_diff)
+    return min_diff
+print(tape_equi([3,1,2,4,3]))
+
+def frog_crossing_time(A,x):
+    result=set()
+    for time, position in enumerate(A):
+        if 1<=position<=x:
+            result.add(position)
+        if len(result)==x:
+            return time
+print(frog_crossing_time([1, 3, 1, 4, 2, 3, 5, 4],5))
+
+def is_permutation(A):
+    n=len(A)
+    expect_set=set(range(1,n+1))
+    return 1 if set(A)==expect_set else 0
+print(is_permutation([1,2,3,4]))
+
+def max_counter(x,A):
+    counter=[0]*x
+    max_counter=0
+    current_max=0
+    for i in A:
+        if 1<=i <= x:
+            if counter[i-1]<max_counter:
+                counter[i-1]=max_counter
+            counter[i-1]+=1
+            current_max=max(current_max,counter[i-1])
+        else:
+            max_counter=current_max
+    for i in range(x):
+        if counter[i]<max_counter:
+            counter[i]=max_counter
+    return counter
+print(max_counter(5,[3, 4, 4, 6, 1, 4, 4]))
+

@@ -1,0 +1,119 @@
+✅ 1. Longest Palindromic Substring
+Given a string s, return the longest palindromic substring in s.
+
+Concepts: Dynamic programming / Expand around center
+Difficulty: Medium
+
+python
+Copy
+Edit
+def longestPalindrome(s):
+    res = ""
+    for i in range(len(s)):
+        temp = expandAroundCenter(s, i, i)
+        if len(temp) > len(res):
+            res = temp
+        temp = expandAroundCenter(s, i, i+1)
+        if len(temp) > len(res):
+            res = temp
+    return res
+
+def expandAroundCenter(s, left, right):
+    while left >= 0 and right < len(s) and s[left] == s[right]:
+        left -= 1
+        right += 1
+    return s[left+1:right]
+✅ 2. LRU Cache (Design Question)
+Implement an LRU (Least Recently Used) Cache using Python.
+
+Concepts: HashMap + Doubly Linked List / OrderedDict
+Difficulty: Hard (for design)
+
+python
+Copy
+Edit
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.cache = OrderedDict()
+        self.capacity = capacity
+
+    def get(self, key: int):
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key: int, value: int):
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) > self.capacity:
+            self.cache.popitem(last=False)
+✅ 3. K Most Frequent Elements
+Given an array of integers, return the k most frequent elements.
+
+Concepts: Heap, Hash Map
+Difficulty: Medium
+
+python
+Copy
+Edit
+from collections import Counter
+import heapq
+
+def topKFrequent(nums, k):
+    count = Counter(nums)
+    return heapq.nlargest(k, count.keys(), key=count.get)
+✅ 4. Merge Intervals
+Given a list of intervals, merge overlapping intervals.
+
+Concepts: Sorting, Greedy
+Difficulty: Medium
+
+python
+Copy
+Edit
+def merge(intervals):
+    intervals.sort(key=lambda x: x[0])
+    merged = []
+    for interval in intervals:
+        if not merged or merged[-1][1] < interval[0]:
+            merged.append(interval)
+        else:
+            merged[-1][1] = max(merged[-1][1], interval[1])
+    return merged
+✅ 5. Word Ladder (Shortest Transformation)
+Transform one word into another by changing one letter at a time. Each transformed word must be in a given word list.
+
+Concepts: BFS, Graph
+Difficulty: Hard
+
+python
+Copy
+Edit
+from collections import deque
+
+def ladderLength(beginWord, endWord, wordList):
+    wordSet = set(wordList)
+    queue = deque([(beginWord, 1)])
+
+    while queue:
+        word, length = queue.popleft()
+        if word == endWord:
+            return length
+        for i in range(len(word)):
+            for c in 'abcdefghijklmnopqrstuvwxyz':
+                next_word = word[:i] + c + word[i+1:]
+                if next_word in wordSet:
+                    wordSet.remove(next_word)
+                    queue.append((next_word, length + 1))
+    return 0
+🚀 More DSA Topics to Practice
+Topic	Problem Suggestion
+Sliding Window	Longest Substring Without Repeating Characters
+Dynamic Programming	House Robber, Climbing Stairs, Longest Increasing Subsequence
+Graphs	Number of Islands, Clone Graph
+Recursion / Backtracking	N-Queens, Subsets, Permutations
+Tries	Prefix Search, Word Dictionary
